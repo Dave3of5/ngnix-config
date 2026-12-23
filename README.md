@@ -1,70 +1,25 @@
-# Getting Started with Create React App
+# Nginx Config
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Nginx Config is a browser-based editor for Nginx sites, HTTP and HTTPS bindings, and routes. It keeps the workspace in the current browser and exports a complete `nginx.conf` containing all configured sites.
 
-## Available Scripts
+## Development
 
-In the project directory, you can run:
+Use Node.js 24. From the repository root, run:
 
-### `npm start`
+```sh
+npm ci
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Vite prints the development URL. Run `npm test` to check configuration generation and `npm run build` to produce the static site in `dist/`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Export a configuration
 
-### `npm test`
+1. Edit the example site or add a site. Enter the hostnames, listen port, and protocol. For HTTPS, enter the paths to the certificate and private key on the Nginx machine.
+2. Add routes for serving static files, proxying to another HTTP service, or redirecting. A static route appends the request URI to its document root. For example, `/assets/logo.png` with a root of `/var/www/example` resolves to `/var/www/example/assets/logo.png`.
+3. Use **Export config** to download the preview as `nginx.conf`. The file contains top-level `events` and `http` blocks. The generated file uses `/etc/nginx/mime.types` for static MIME types and `/etc/ssl/certs/ca-certificates.crt` for HTTPS upstream verification. Adjust these paths if your Nginx distribution stores them elsewhere.
+4. With the required files in place on the destination machine, validate the export with `nginx -t -c /absolute/path/to/nginx.conf` before deploying it.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## GitHub Pages
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The **GitHub Pages** workflow tests and builds the app on pushes to `master` and can also run manually from the **Actions** tab. View the site at the URL shown in the deploy job. If the project uses a custom domain, configure it in the repository’s Pages settings.
